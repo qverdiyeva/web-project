@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Light / dark mode: When this checkbox is checked, light mode is activated. -->
+    <input type="checkbox" id="theme">
+
+    <div class="app">
+
+        <!-- Button at the top to change the mode. -->
+        <header>
+            <div class="sun">&#9728;</div>
+            <label for="theme" class="switch"></label>
+            <div class="moon">&#9790;</div>
+        </header>
+
+        <!-- 1. MENU (the first screen) -->
+        <main>
+            <section class="intro">
+                <h1>Welcome to the<br><strong>Frontend Quiz!</strong></h1>
+                <p>Pick a subject to get started.</p>
+            </section>
+
+            <section class="subjects">
+                <a class="card" href="#html-q1"><div class="icon html"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#FF7E35" d="M24.508 7.607a1.25 1.25 0 0 1 .634 1.65l-10 22.5a1.25 1.25 0 1 1-2.284-1.015l10-22.5a1.251 1.251 0 0 1 1.65-.635ZM10.832 13.44a1.249 1.249 0 0 1 .1 1.765L6.674 20l4.263 4.795a1.25 1.25 0 1 1-1.87 1.66l-5-5.625a1.25 1.25 0 0 1 0-1.66l5-5.625a1.25 1.25 0 0 1 1.764-.105Zm18.337 0a1.25 1.25 0 0 1 1.765.105l5 5.625a1.25 1.25 0 0 1 0 1.66l-5 5.625a1.25 1.25 0 1 1-1.87-1.66L33.327 20l-4.262-4.795a1.25 1.25 0 0 1 .105-1.765Z"/></svg></div>HTML</a>
+                <a class="card" href="#css-q1"><div class="icon css"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#2FD887" d="M10 2.505a1.25 1.25 0 0 0-1.25 1.25V21.25a5 5 0 0 0 5 5H15v6.25a4.999 4.999 0 0 0 9.615 1.913c.25-.607.38-1.257.38-1.913v-6.25h1.255a5 5 0 0 0 5-5V3.755A1.25 1.25 0 0 0 30 2.505H10ZM28.75 17.5h-17.5V5.005h7.5V8.76a1.25 1.25 0 0 0 2.5 0V5.005h2.5v6.24a1.25 1.25 0 0 0 2.5 0v-6.24h2.5V17.5Zm-17.5 3.75V20h17.5v1.25a2.5 2.5 0 0 1-2.5 2.5h-2.505a1.25 1.25 0 0 0-1.25 1.25v7.5a2.497 2.497 0 1 1-4.995 0V25a1.25 1.25 0 0 0-1.25-1.25h-2.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg></div>CSS</a>
+                <a class="card" href="#js-q1"><div class="icon js"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#306AFF" d="M21.25 18.75A3.75 3.75 0 0 1 25 15h3.75a1.25 1.25 0 0 1 0 2.5H25a1.25 1.25 0 0 0-1.25 1.25V20A1.25 1.25 0 0 0 25 21.25h1.25A3.75 3.75 0 0 1 30 25v1.25A3.75 3.75 0 0 1 26.25 30H22.5a1.25 1.25 0 0 1 0-2.5h3.75a1.25 1.25 0 0 0 1.25-1.25V25a1.25 1.25 0 0 0-1.25-1.25H25A3.75 3.75 0 0 1 21.25 20v-1.25ZM20 16.25a1.25 1.25 0 0 0-2.5 0v10a1.25 1.25 0 0 1-1.25 1.25h-2.5a1.25 1.25 0 0 0 0 2.5h2.5A3.75 3.75 0 0 0 20 26.25v-10Zm-15-5A6.25 6.25 0 0 1 11.25 5h17.5A6.25 6.25 0 0 1 35 11.25v17.5A6.25 6.25 0 0 1 28.75 35h-17.5A6.25 6.25 0 0 1 5 28.75v-17.5Zm6.25-3.75a3.75 3.75 0 0 0-3.75 3.75v17.5a3.75 3.75 0 0 0 3.75 3.75h17.5a3.75 3.75 0 0 0 3.75-3.75v-17.5a3.75 3.75 0 0 0-3.75-3.75h-17.5Z"/></svg></div>JavaScript</a>
+                <a class="card" href="#access-q1"><div class="icon access"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#A729F5" d="M16.875 8.125a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0ZM20 2.5a5.625 5.625 0 0 0-5.475 6.915l-4.03-1.625a4 4 0 0 0-5.19 2.18 3.95 3.95 0 0 0 2.175 5.175l5.02 2.027v5.96l-4.532 8.525a3.98 3.98 0 0 0 7.024 3.738L20 25.975l5.01 9.42a3.978 3.978 0 0 0 7.025-3.735L27.5 23.13v-5.957l5.02-2.028a3.95 3.95 0 0 0 2.175-5.175 4 4 0 0 0-5.19-2.183l-4.027 1.628A5.626 5.626 0 0 0 20 2.5ZM7.618 10.922a1.5 1.5 0 0 1 1.94-.817l8.57 3.463a5 5 0 0 0 3.744 0l8.57-3.463a1.5 1.5 0 0 1 1.94.817 1.45 1.45 0 0 1-.8 1.905l-5.02 2.025A2.5 2.5 0 0 0 25 17.175v5.957c0 .41.1.814.293 1.175l4.535 8.528a1.48 1.48 0 0 1-2.61 1.39l-5.01-9.425a2.5 2.5 0 0 0-4.415 0l-5.008 9.418a1.477 1.477 0 1 1-2.61-1.388l4.532-8.525A2.5 2.5 0 0 0 15 23.133v-5.96a2.5 2.5 0 0 0-1.563-2.318l-5.02-2.03a1.45 1.45 0 0 1-.8-1.902Z"/></svg></div>Accessibility</a>
+            </section>
+        </main>
+
+        <!-- HTML question 1 -->
+        <section id="html-q1" class="screen">
+            <h2 class="subject"><div class="icon html"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#FF7E35" d="M24.508 7.607a1.25 1.25 0 0 1 .634 1.65l-10 22.5a1.25 1.25 0 1 1-2.284-1.015l10-22.5a1.251 1.251 0 0 1 1.65-.635ZM10.832 13.44a1.249 1.249 0 0 1 .1 1.765L6.674 20l4.263 4.795a1.25 1.25 0 1 1-1.87 1.66l-5-5.625a1.25 1.25 0 0 1 0-1.66l5-5.625a1.25 1.25 0 0 1 1.764-.105Zm18.337 0a1.25 1.25 0 0 1 1.765.105l5 5.625a1.25 1.25 0 0 1 0 1.66l-5 5.625a1.25 1.25 0 1 1-1.87-1.66L33.327 20l-4.262-4.795a1.25 1.25 0 0 1 .105-1.765Z"/></svg></div>HTML</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 1 of 5</p>
+                    <h2>What does HTML stand for?</h2>
+                    <div class="progress"><div style="width: 0%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="html1"><div class="letter">A</div>Hyper Trainer Marking Language</label>
+                    <label class="card"><input type="radio" name="html1"><div class="letter">B</div>Hyper Text Marketing Language</label>
+                    <label class="card"><input type="radio" name="html1" class="correct"><div class="letter">C</div>Hyper Text Markup Language</label>
+                    <label class="card"><input type="radio" name="html1"><div class="letter">D</div>Hyper Text Markup Leveler</label>
+                    <a class="button" href="#html-q2">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- HTML question 2 -->
+        <section id="html-q2" class="screen">
+            <h2 class="subject"><div class="icon html"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#FF7E35" d="M24.508 7.607a1.25 1.25 0 0 1 .634 1.65l-10 22.5a1.25 1.25 0 1 1-2.284-1.015l10-22.5a1.251 1.251 0 0 1 1.65-.635ZM10.832 13.44a1.249 1.249 0 0 1 .1 1.765L6.674 20l4.263 4.795a1.25 1.25 0 1 1-1.87 1.66l-5-5.625a1.25 1.25 0 0 1 0-1.66l5-5.625a1.25 1.25 0 0 1 1.764-.105Zm18.337 0a1.25 1.25 0 0 1 1.765.105l5 5.625a1.25 1.25 0 0 1 0 1.66l-5 5.625a1.25 1.25 0 1 1-1.87-1.66L33.327 20l-4.262-4.795a1.25 1.25 0 0 1 .105-1.765Z"/></svg></div>HTML</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 2 of 5</p>
+                    <h2>Which of the following is the correct structure for an HTML document?</h2>
+                    <div class="progress"><div style="width: 20%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="html2" class="correct"><div class="letter">A</div>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;/body&gt;&lt;/html&gt;</label>
+                    <label class="card"><input type="radio" name="html2"><div class="letter">B</div>&lt;head&gt;&lt;html&gt;&lt;/html&gt;&lt;body&gt;&lt;/body&gt;&lt;/head&gt;</label>
+                    <label class="card"><input type="radio" name="html2"><div class="letter">C</div>&lt;body&gt;&lt;head&gt;&lt;/head&gt;&lt;html&gt;&lt;/html&gt;&lt;/body&gt;</label>
+                    <label class="card"><input type="radio" name="html2"><div class="letter">D</div>&lt;html&gt;&lt;body&gt;&lt;/body&gt;&lt;head&gt;&lt;/head&gt;&lt;/html&gt;</label>
+                    <a class="button" href="#html-q3">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- HTML question 3 -->
+        <section id="html-q3" class="screen">
+            <h2 class="subject"><div class="icon html"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#FF7E35" d="M24.508 7.607a1.25 1.25 0 0 1 .634 1.65l-10 22.5a1.25 1.25 0 1 1-2.284-1.015l10-22.5a1.251 1.251 0 0 1 1.65-.635ZM10.832 13.44a1.249 1.249 0 0 1 .1 1.765L6.674 20l4.263 4.795a1.25 1.25 0 1 1-1.87 1.66l-5-5.625a1.25 1.25 0 0 1 0-1.66l5-5.625a1.25 1.25 0 0 1 1.764-.105Zm18.337 0a1.25 1.25 0 0 1 1.765.105l5 5.625a1.25 1.25 0 0 1 0 1.66l-5 5.625a1.25 1.25 0 1 1-1.87-1.66L33.327 20l-4.262-4.795a1.25 1.25 0 0 1 .105-1.765Z"/></svg></div>HTML</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 3 of 5</p>
+                    <h2>Which HTML element is used to define the title of a document?</h2>
+                    <div class="progress"><div style="width: 40%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="html3"><div class="letter">A</div>&lt;head&gt;</label>
+                    <label class="card"><input type="radio" name="html3" class="correct"><div class="letter">B</div>&lt;title&gt;</label>
+                    <label class="card"><input type="radio" name="html3"><div class="letter">C</div>&lt;header&gt;</label>
+                    <label class="card"><input type="radio" name="html3"><div class="letter">D</div>&lt;top&gt;</label>
+                    <a class="button" href="#html-q4">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- HTML question 4 -->
+        <section id="html-q4" class="screen">
+            <h2 class="subject"><div class="icon html"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#FF7E35" d="M24.508 7.607a1.25 1.25 0 0 1 .634 1.65l-10 22.5a1.25 1.25 0 1 1-2.284-1.015l10-22.5a1.251 1.251 0 0 1 1.65-.635ZM10.832 13.44a1.249 1.249 0 0 1 .1 1.765L6.674 20l4.263 4.795a1.25 1.25 0 1 1-1.87 1.66l-5-5.625a1.25 1.25 0 0 1 0-1.66l5-5.625a1.25 1.25 0 0 1 1.764-.105Zm18.337 0a1.25 1.25 0 0 1 1.765.105l5 5.625a1.25 1.25 0 0 1 0 1.66l-5 5.625a1.25 1.25 0 1 1-1.87-1.66L33.327 20l-4.262-4.795a1.25 1.25 0 0 1 .105-1.765Z"/></svg></div>HTML</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 4 of 5</p>
+                    <h2>What is the purpose of the &lt;body&gt; tag in HTML?</h2>
+                    <div class="progress"><div style="width: 60%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="html4"><div class="letter">A</div>It defines the document&#x27;s head section.</label>
+                    <label class="card"><input type="radio" name="html4" class="correct"><div class="letter">B</div>It contains all the content such as text, images, and links.</label>
+                    <label class="card"><input type="radio" name="html4"><div class="letter">C</div>It is used to define the main content of an HTML document.</label>
+                    <label class="card"><input type="radio" name="html4"><div class="letter">D</div>It specifies the body of the email content in HTML.</label>
+                    <a class="button" href="#html-q5">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- HTML question 5 -->
+        <section id="html-q5" class="screen">
+            <h2 class="subject"><div class="icon html"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#FF7E35" d="M24.508 7.607a1.25 1.25 0 0 1 .634 1.65l-10 22.5a1.25 1.25 0 1 1-2.284-1.015l10-22.5a1.251 1.251 0 0 1 1.65-.635ZM10.832 13.44a1.249 1.249 0 0 1 .1 1.765L6.674 20l4.263 4.795a1.25 1.25 0 1 1-1.87 1.66l-5-5.625a1.25 1.25 0 0 1 0-1.66l5-5.625a1.25 1.25 0 0 1 1.764-.105Zm18.337 0a1.25 1.25 0 0 1 1.765.105l5 5.625a1.25 1.25 0 0 1 0 1.66l-5 5.625a1.25 1.25 0 1 1-1.87-1.66L33.327 20l-4.262-4.795a1.25 1.25 0 0 1 .105-1.765Z"/></svg></div>HTML</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 5 of 5</p>
+                    <h2>Which HTML tag is used to create a hyperlink?</h2>
+                    <div class="progress"><div style="width: 80%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="html5"><div class="letter">A</div>&lt;hyperlink&gt;</label>
+                    <label class="card"><input type="radio" name="html5"><div class="letter">B</div>&lt;link&gt;</label>
+                    <label class="card"><input type="radio" name="html5" class="correct"><div class="letter">C</div>&lt;a&gt;</label>
+                    <label class="card"><input type="radio" name="html5"><div class="letter">D</div>&lt;href&gt;</label>
+                    <a class="button" href="#html-result">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- HTML result -->
+        <section id="html-result" class="screen">
+            <div class="layout">
+                <h1>Quiz completed<br><strong>You scored...</strong></h1>
+                <div class="subjects">
+                    <div class="score">
+                        <div class="icon html"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#FF7E35" d="M24.508 7.607a1.25 1.25 0 0 1 .634 1.65l-10 22.5a1.25 1.25 0 1 1-2.284-1.015l10-22.5a1.251 1.251 0 0 1 1.65-.635ZM10.832 13.44a1.249 1.249 0 0 1 .1 1.765L6.674 20l4.263 4.795a1.25 1.25 0 1 1-1.87 1.66l-5-5.625a1.25 1.25 0 0 1 0-1.66l5-5.625a1.25 1.25 0 0 1 1.764-.105Zm18.337 0a1.25 1.25 0 0 1 1.765.105l5 5.625a1.25 1.25 0 0 1 0 1.66l-5 5.625a1.25 1.25 0 1 1-1.87-1.66L33.327 20l-4.262-4.795a1.25 1.25 0 0 1 .105-1.765Z"/></svg></div>
+                        <h2>HTML</h2>
+                        <strong></strong>
+                        <p>out of 5</p>
+                    </div>
+                    <a class="button" href="">Play Again</a>
+                </div>
+            </div>
+        </section>
+        <!-- CSS question 1 -->
+        <section id="css-q1" class="screen">
+            <h2 class="subject"><div class="icon css"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#2FD887" d="M10 2.505a1.25 1.25 0 0 0-1.25 1.25V21.25a5 5 0 0 0 5 5H15v6.25a4.999 4.999 0 0 0 9.615 1.913c.25-.607.38-1.257.38-1.913v-6.25h1.255a5 5 0 0 0 5-5V3.755A1.25 1.25 0 0 0 30 2.505H10ZM28.75 17.5h-17.5V5.005h7.5V8.76a1.25 1.25 0 0 0 2.5 0V5.005h2.5v6.24a1.25 1.25 0 0 0 2.5 0v-6.24h2.5V17.5Zm-17.5 3.75V20h17.5v1.25a2.5 2.5 0 0 1-2.5 2.5h-2.505a1.25 1.25 0 0 0-1.25 1.25v7.5a2.497 2.497 0 1 1-4.995 0V25a1.25 1.25 0 0 0-1.25-1.25h-2.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg></div>CSS</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 1 of 5</p>
+                    <h2>What does CSS stand for?</h2>
+                    <div class="progress"><div style="width: 0%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="css1"><div class="letter">A</div>Colorful Style Sheets</label>
+                    <label class="card"><input type="radio" name="css1"><div class="letter">B</div>Computer Style Sheets</label>
+                    <label class="card"><input type="radio" name="css1" class="correct"><div class="letter">C</div>Cascading Style Sheets</label>
+                    <label class="card"><input type="radio" name="css1"><div class="letter">D</div>Creative Style Sheets</label>
+                    <a class="button" href="#css-q2">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- CSS question 2 -->
+        <section id="css-q2" class="screen">
+            <h2 class="subject"><div class="icon css"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#2FD887" d="M10 2.505a1.25 1.25 0 0 0-1.25 1.25V21.25a5 5 0 0 0 5 5H15v6.25a4.999 4.999 0 0 0 9.615 1.913c.25-.607.38-1.257.38-1.913v-6.25h1.255a5 5 0 0 0 5-5V3.755A1.25 1.25 0 0 0 30 2.505H10ZM28.75 17.5h-17.5V5.005h7.5V8.76a1.25 1.25 0 0 0 2.5 0V5.005h2.5v6.24a1.25 1.25 0 0 0 2.5 0v-6.24h2.5V17.5Zm-17.5 3.75V20h17.5v1.25a2.5 2.5 0 0 1-2.5 2.5h-2.505a1.25 1.25 0 0 0-1.25 1.25v7.5a2.497 2.497 0 1 1-4.995 0V25a1.25 1.25 0 0 0-1.25-1.25h-2.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg></div>CSS</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 2 of 5</p>
+                    <h2>Which HTML attribute is used to define inline styles?</h2>
+                    <div class="progress"><div style="width: 20%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="css2"><div class="letter">A</div>styles</label>
+                    <label class="card"><input type="radio" name="css2" class="correct"><div class="letter">B</div>style</label>
+                    <label class="card"><input type="radio" name="css2"><div class="letter">C</div>class</label>
+                    <label class="card"><input type="radio" name="css2"><div class="letter">D</div>font-style</label>
+                    <a class="button" href="#css-q3">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- CSS question 3 -->
+        <section id="css-q3" class="screen">
+            <h2 class="subject"><div class="icon css"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#2FD887" d="M10 2.505a1.25 1.25 0 0 0-1.25 1.25V21.25a5 5 0 0 0 5 5H15v6.25a4.999 4.999 0 0 0 9.615 1.913c.25-.607.38-1.257.38-1.913v-6.25h1.255a5 5 0 0 0 5-5V3.755A1.25 1.25 0 0 0 30 2.505H10ZM28.75 17.5h-17.5V5.005h7.5V8.76a1.25 1.25 0 0 0 2.5 0V5.005h2.5v6.24a1.25 1.25 0 0 0 2.5 0v-6.24h2.5V17.5Zm-17.5 3.75V20h17.5v1.25a2.5 2.5 0 0 1-2.5 2.5h-2.505a1.25 1.25 0 0 0-1.25 1.25v7.5a2.497 2.497 0 1 1-4.995 0V25a1.25 1.25 0 0 0-1.25-1.25h-2.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg></div>CSS</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 3 of 5</p>
+                    <h2>How do you insert a comment in a CSS file?</h2>
+                    <div class="progress"><div style="width: 40%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="css3"><div class="letter">A</div>// this is a comment //</label>
+                    <label class="card"><input type="radio" name="css3" class="correct"><div class="letter">B</div>/* this is a comment */</label>
+                    <label class="card"><input type="radio" name="css3"><div class="letter">C</div>-- this is a comment --</label>
+                    <label class="card"><input type="radio" name="css3"><div class="letter">D</div>&lt;!-- this is a comment --&gt;</label>
+                    <a class="button" href="#css-q4">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- CSS question 4 -->
+        <section id="css-q4" class="screen">
+            <h2 class="subject"><div class="icon css"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#2FD887" d="M10 2.505a1.25 1.25 0 0 0-1.25 1.25V21.25a5 5 0 0 0 5 5H15v6.25a4.999 4.999 0 0 0 9.615 1.913c.25-.607.38-1.257.38-1.913v-6.25h1.255a5 5 0 0 0 5-5V3.755A1.25 1.25 0 0 0 30 2.505H10ZM28.75 17.5h-17.5V5.005h7.5V8.76a1.25 1.25 0 0 0 2.5 0V5.005h2.5v6.24a1.25 1.25 0 0 0 2.5 0v-6.24h2.5V17.5Zm-17.5 3.75V20h17.5v1.25a2.5 2.5 0 0 1-2.5 2.5h-2.505a1.25 1.25 0 0 0-1.25 1.25v7.5a2.497 2.497 0 1 1-4.995 0V25a1.25 1.25 0 0 0-1.25-1.25h-2.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg></div>CSS</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 4 of 5</p>
+                    <h2>Which property is used to change the background color of an element?</h2>
+                    <div class="progress"><div style="width: 60%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="css4"><div class="letter">A</div>color</label>
+                    <label class="card"><input type="radio" name="css4"><div class="letter">B</div>bgcolor</label>
+                    <label class="card"><input type="radio" name="css4" class="correct"><div class="letter">C</div>background-color</label>
+                    <label class="card"><input type="radio" name="css4"><div class="letter">D</div>background</label>
+                    <a class="button" href="#css-q5">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- CSS question 5 -->
+        <section id="css-q5" class="screen">
+            <h2 class="subject"><div class="icon css"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#2FD887" d="M10 2.505a1.25 1.25 0 0 0-1.25 1.25V21.25a5 5 0 0 0 5 5H15v6.25a4.999 4.999 0 0 0 9.615 1.913c.25-.607.38-1.257.38-1.913v-6.25h1.255a5 5 0 0 0 5-5V3.755A1.25 1.25 0 0 0 30 2.505H10ZM28.75 17.5h-17.5V5.005h7.5V8.76a1.25 1.25 0 0 0 2.5 0V5.005h2.5v6.24a1.25 1.25 0 0 0 2.5 0v-6.24h2.5V17.5Zm-17.5 3.75V20h17.5v1.25a2.5 2.5 0 0 1-2.5 2.5h-2.505a1.25 1.25 0 0 0-1.25 1.25v7.5a2.497 2.497 0 1 1-4.995 0V25a1.25 1.25 0 0 0-1.25-1.25h-2.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg></div>CSS</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 5 of 5</p>
+                    <h2>How do you apply a style to all &lt;p&gt; elements?</h2>
+                    <div class="progress"><div style="width: 80%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="css5" class="correct"><div class="letter">A</div>p { }</label>
+                    <label class="card"><input type="radio" name="css5"><div class="letter">B</div>.p { }</label>
+                    <label class="card"><input type="radio" name="css5"><div class="letter">C</div>#p { }</label>
+                    <label class="card"><input type="radio" name="css5"><div class="letter">D</div>all.p { }</label>
+                    <a class="button" href="#css-result">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- CSS result -->
+        <section id="css-result" class="screen">
+            <div class="layout">
+                <h1>Quiz completed<br><strong>You scored...</strong></h1>
+                <div class="subjects">
+                    <div class="score">
+                        <div class="icon css"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#2FD887" d="M10 2.505a1.25 1.25 0 0 0-1.25 1.25V21.25a5 5 0 0 0 5 5H15v6.25a4.999 4.999 0 0 0 9.615 1.913c.25-.607.38-1.257.38-1.913v-6.25h1.255a5 5 0 0 0 5-5V3.755A1.25 1.25 0 0 0 30 2.505H10ZM28.75 17.5h-17.5V5.005h7.5V8.76a1.25 1.25 0 0 0 2.5 0V5.005h2.5v6.24a1.25 1.25 0 0 0 2.5 0v-6.24h2.5V17.5Zm-17.5 3.75V20h17.5v1.25a2.5 2.5 0 0 1-2.5 2.5h-2.505a1.25 1.25 0 0 0-1.25 1.25v7.5a2.497 2.497 0 1 1-4.995 0V25a1.25 1.25 0 0 0-1.25-1.25h-2.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg></div>
+                        <h2>CSS</h2>
+                        <strong></strong>
+                        <p>out of 5</p>
+                    </div>
+                    <a class="button" href="">Play Again</a>
+                </div>
+            </div>
+        </section>
+        <!-- JavaScript question 1 -->
+        <section id="js-q1" class="screen">
+            <h2 class="subject"><div class="icon js"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#306AFF" d="M21.25 18.75A3.75 3.75 0 0 1 25 15h3.75a1.25 1.25 0 0 1 0 2.5H25a1.25 1.25 0 0 0-1.25 1.25V20A1.25 1.25 0 0 0 25 21.25h1.25A3.75 3.75 0 0 1 30 25v1.25A3.75 3.75 0 0 1 26.25 30H22.5a1.25 1.25 0 0 1 0-2.5h3.75a1.25 1.25 0 0 0 1.25-1.25V25a1.25 1.25 0 0 0-1.25-1.25H25A3.75 3.75 0 0 1 21.25 20v-1.25ZM20 16.25a1.25 1.25 0 0 0-2.5 0v10a1.25 1.25 0 0 1-1.25 1.25h-2.5a1.25 1.25 0 0 0 0 2.5h2.5A3.75 3.75 0 0 0 20 26.25v-10Zm-15-5A6.25 6.25 0 0 1 11.25 5h17.5A6.25 6.25 0 0 1 35 11.25v17.5A6.25 6.25 0 0 1 28.75 35h-17.5A6.25 6.25 0 0 1 5 28.75v-17.5Zm6.25-3.75a3.75 3.75 0 0 0-3.75 3.75v17.5a3.75 3.75 0 0 0 3.75 3.75h17.5a3.75 3.75 0 0 0 3.75-3.75v-17.5a3.75 3.75 0 0 0-3.75-3.75h-17.5Z"/></svg></div>JavaScript</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 1 of 5</p>
+                    <h2>Which syntax is correct to output &#x27;Hello World&#x27; in an alert box?</h2>
+                    <div class="progress"><div style="width: 0%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="js1"><div class="letter">A</div>alertBox(&#x27;Hello World&#x27;);</label>
+                    <label class="card"><input type="radio" name="js1"><div class="letter">B</div>msg(&#x27;Hello World&#x27;);</label>
+                    <label class="card"><input type="radio" name="js1" class="correct"><div class="letter">C</div>alert(&#x27;Hello World&#x27;);</label>
+                    <label class="card"><input type="radio" name="js1"><div class="letter">D</div>msgBox(&#x27;Hello World&#x27;);</label>
+                    <a class="button" href="#js-q2">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- JavaScript question 2 -->
+        <section id="js-q2" class="screen">
+            <h2 class="subject"><div class="icon js"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#306AFF" d="M21.25 18.75A3.75 3.75 0 0 1 25 15h3.75a1.25 1.25 0 0 1 0 2.5H25a1.25 1.25 0 0 0-1.25 1.25V20A1.25 1.25 0 0 0 25 21.25h1.25A3.75 3.75 0 0 1 30 25v1.25A3.75 3.75 0 0 1 26.25 30H22.5a1.25 1.25 0 0 1 0-2.5h3.75a1.25 1.25 0 0 0 1.25-1.25V25a1.25 1.25 0 0 0-1.25-1.25H25A3.75 3.75 0 0 1 21.25 20v-1.25ZM20 16.25a1.25 1.25 0 0 0-2.5 0v10a1.25 1.25 0 0 1-1.25 1.25h-2.5a1.25 1.25 0 0 0 0 2.5h2.5A3.75 3.75 0 0 0 20 26.25v-10Zm-15-5A6.25 6.25 0 0 1 11.25 5h17.5A6.25 6.25 0 0 1 35 11.25v17.5A6.25 6.25 0 0 1 28.75 35h-17.5A6.25 6.25 0 0 1 5 28.75v-17.5Zm6.25-3.75a3.75 3.75 0 0 0-3.75 3.75v17.5a3.75 3.75 0 0 0 3.75 3.75h17.5a3.75 3.75 0 0 0 3.75-3.75v-17.5a3.75 3.75 0 0 0-3.75-3.75h-17.5Z"/></svg></div>JavaScript</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 2 of 5</p>
+                    <h2>How do you call a function named &#x27;myFunction&#x27;?</h2>
+                    <div class="progress"><div style="width: 20%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="js2"><div class="letter">A</div>call function myFunction()</label>
+                    <label class="card"><input type="radio" name="js2"><div class="letter">B</div>call myFunction()</label>
+                    <label class="card"><input type="radio" name="js2" class="correct"><div class="letter">C</div>myFunction()</label>
+                    <label class="card"><input type="radio" name="js2"><div class="letter">D</div>execute myFunction()</label>
+                    <a class="button" href="#js-q3">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- JavaScript question 3 -->
+        <section id="js-q3" class="screen">
+            <h2 class="subject"><div class="icon js"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#306AFF" d="M21.25 18.75A3.75 3.75 0 0 1 25 15h3.75a1.25 1.25 0 0 1 0 2.5H25a1.25 1.25 0 0 0-1.25 1.25V20A1.25 1.25 0 0 0 25 21.25h1.25A3.75 3.75 0 0 1 30 25v1.25A3.75 3.75 0 0 1 26.25 30H22.5a1.25 1.25 0 0 1 0-2.5h3.75a1.25 1.25 0 0 0 1.25-1.25V25a1.25 1.25 0 0 0-1.25-1.25H25A3.75 3.75 0 0 1 21.25 20v-1.25ZM20 16.25a1.25 1.25 0 0 0-2.5 0v10a1.25 1.25 0 0 1-1.25 1.25h-2.5a1.25 1.25 0 0 0 0 2.5h2.5A3.75 3.75 0 0 0 20 26.25v-10Zm-15-5A6.25 6.25 0 0 1 11.25 5h17.5A6.25 6.25 0 0 1 35 11.25v17.5A6.25 6.25 0 0 1 28.75 35h-17.5A6.25 6.25 0 0 1 5 28.75v-17.5Zm6.25-3.75a3.75 3.75 0 0 0-3.75 3.75v17.5a3.75 3.75 0 0 0 3.75 3.75h17.5a3.75 3.75 0 0 0 3.75-3.75v-17.5a3.75 3.75 0 0 0-3.75-3.75h-17.5Z"/></svg></div>JavaScript</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 3 of 5</p>
+                    <h2>How to write an IF statement in JavaScript?</h2>
+                    <div class="progress"><div style="width: 40%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="js3"><div class="letter">A</div>if i = 5 then</label>
+                    <label class="card"><input type="radio" name="js3" class="correct"><div class="letter">B</div>if (i == 5)</label>
+                    <label class="card"><input type="radio" name="js3"><div class="letter">C</div>if i == 5</label>
+                    <label class="card"><input type="radio" name="js3"><div class="letter">D</div>if i = 5</label>
+                    <a class="button" href="#js-q4">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- JavaScript question 4 -->
+        <section id="js-q4" class="screen">
+            <h2 class="subject"><div class="icon js"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#306AFF" d="M21.25 18.75A3.75 3.75 0 0 1 25 15h3.75a1.25 1.25 0 0 1 0 2.5H25a1.25 1.25 0 0 0-1.25 1.25V20A1.25 1.25 0 0 0 25 21.25h1.25A3.75 3.75 0 0 1 30 25v1.25A3.75 3.75 0 0 1 26.25 30H22.5a1.25 1.25 0 0 1 0-2.5h3.75a1.25 1.25 0 0 0 1.25-1.25V25a1.25 1.25 0 0 0-1.25-1.25H25A3.75 3.75 0 0 1 21.25 20v-1.25ZM20 16.25a1.25 1.25 0 0 0-2.5 0v10a1.25 1.25 0 0 1-1.25 1.25h-2.5a1.25 1.25 0 0 0 0 2.5h2.5A3.75 3.75 0 0 0 20 26.25v-10Zm-15-5A6.25 6.25 0 0 1 11.25 5h17.5A6.25 6.25 0 0 1 35 11.25v17.5A6.25 6.25 0 0 1 28.75 35h-17.5A6.25 6.25 0 0 1 5 28.75v-17.5Zm6.25-3.75a3.75 3.75 0 0 0-3.75 3.75v17.5a3.75 3.75 0 0 0 3.75 3.75h17.5a3.75 3.75 0 0 0 3.75-3.75v-17.5a3.75 3.75 0 0 0-3.75-3.75h-17.5Z"/></svg></div>JavaScript</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 4 of 5</p>
+                    <h2>How to write an IF statement for executing some code if &#x27;i&#x27; is NOT equal to 5?</h2>
+                    <div class="progress"><div style="width: 60%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="js4"><div class="letter">A</div>if (i &lt;&gt; 5)</label>
+                    <label class="card"><input type="radio" name="js4"><div class="letter">B</div>if i =! 5 then</label>
+                    <label class="card"><input type="radio" name="js4" class="correct"><div class="letter">C</div>if (i != 5)</label>
+                    <label class="card"><input type="radio" name="js4"><div class="letter">D</div>if i not = 5</label>
+                    <a class="button" href="#js-q5">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- JavaScript question 5 -->
+        <section id="js-q5" class="screen">
+            <h2 class="subject"><div class="icon js"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#306AFF" d="M21.25 18.75A3.75 3.75 0 0 1 25 15h3.75a1.25 1.25 0 0 1 0 2.5H25a1.25 1.25 0 0 0-1.25 1.25V20A1.25 1.25 0 0 0 25 21.25h1.25A3.75 3.75 0 0 1 30 25v1.25A3.75 3.75 0 0 1 26.25 30H22.5a1.25 1.25 0 0 1 0-2.5h3.75a1.25 1.25 0 0 0 1.25-1.25V25a1.25 1.25 0 0 0-1.25-1.25H25A3.75 3.75 0 0 1 21.25 20v-1.25ZM20 16.25a1.25 1.25 0 0 0-2.5 0v10a1.25 1.25 0 0 1-1.25 1.25h-2.5a1.25 1.25 0 0 0 0 2.5h2.5A3.75 3.75 0 0 0 20 26.25v-10Zm-15-5A6.25 6.25 0 0 1 11.25 5h17.5A6.25 6.25 0 0 1 35 11.25v17.5A6.25 6.25 0 0 1 28.75 35h-17.5A6.25 6.25 0 0 1 5 28.75v-17.5Zm6.25-3.75a3.75 3.75 0 0 0-3.75 3.75v17.5a3.75 3.75 0 0 0 3.75 3.75h17.5a3.75 3.75 0 0 0 3.75-3.75v-17.5a3.75 3.75 0 0 0-3.75-3.75h-17.5Z"/></svg></div>JavaScript</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 5 of 5</p>
+                    <h2>How does a FOR loop start?</h2>
+                    <div class="progress"><div style="width: 80%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="js5"><div class="letter">A</div>for (i = 0; i &lt;= 5)</label>
+                    <label class="card"><input type="radio" name="js5"><div class="letter">B</div>for i = 1 to 5</label>
+                    <label class="card"><input type="radio" name="js5"><div class="letter">C</div>for (i &lt;= 5; i++)</label>
+                    <label class="card"><input type="radio" name="js5" class="correct"><div class="letter">D</div>for (i = 0; i &lt;= 5; i++)</label>
+                    <a class="button" href="#js-result">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- JavaScript result -->
+        <section id="js-result" class="screen">
+            <div class="layout">
+                <h1>Quiz completed<br><strong>You scored...</strong></h1>
+                <div class="subjects">
+                    <div class="score">
+                        <div class="icon js"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#306AFF" d="M21.25 18.75A3.75 3.75 0 0 1 25 15h3.75a1.25 1.25 0 0 1 0 2.5H25a1.25 1.25 0 0 0-1.25 1.25V20A1.25 1.25 0 0 0 25 21.25h1.25A3.75 3.75 0 0 1 30 25v1.25A3.75 3.75 0 0 1 26.25 30H22.5a1.25 1.25 0 0 1 0-2.5h3.75a1.25 1.25 0 0 0 1.25-1.25V25a1.25 1.25 0 0 0-1.25-1.25H25A3.75 3.75 0 0 1 21.25 20v-1.25ZM20 16.25a1.25 1.25 0 0 0-2.5 0v10a1.25 1.25 0 0 1-1.25 1.25h-2.5a1.25 1.25 0 0 0 0 2.5h2.5A3.75 3.75 0 0 0 20 26.25v-10Zm-15-5A6.25 6.25 0 0 1 11.25 5h17.5A6.25 6.25 0 0 1 35 11.25v17.5A6.25 6.25 0 0 1 28.75 35h-17.5A6.25 6.25 0 0 1 5 28.75v-17.5Zm6.25-3.75a3.75 3.75 0 0 0-3.75 3.75v17.5a3.75 3.75 0 0 0 3.75 3.75h17.5a3.75 3.75 0 0 0 3.75-3.75v-17.5a3.75 3.75 0 0 0-3.75-3.75h-17.5Z"/></svg></div>
+                        <h2>JavaScript</h2>
+                        <strong></strong>
+                        <p>out of 5</p>
+                    </div>
+                    <a class="button" href="">Play Again</a>
+                </div>
+            </div>
+        </section>
+        <!-- Accessibility question 1 -->
+        <section id="access-q1" class="screen">
+            <h2 class="subject"><div class="icon access"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#A729F5" d="M16.875 8.125a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0ZM20 2.5a5.625 5.625 0 0 0-5.475 6.915l-4.03-1.625a4 4 0 0 0-5.19 2.18 3.95 3.95 0 0 0 2.175 5.175l5.02 2.027v5.96l-4.532 8.525a3.98 3.98 0 0 0 7.024 3.738L20 25.975l5.01 9.42a3.978 3.978 0 0 0 7.025-3.735L27.5 23.13v-5.957l5.02-2.028a3.95 3.95 0 0 0 2.175-5.175 4 4 0 0 0-5.19-2.183l-4.027 1.628A5.626 5.626 0 0 0 20 2.5ZM7.618 10.922a1.5 1.5 0 0 1 1.94-.817l8.57 3.463a5 5 0 0 0 3.744 0l8.57-3.463a1.5 1.5 0 0 1 1.94.817 1.45 1.45 0 0 1-.8 1.905l-5.02 2.025A2.5 2.5 0 0 0 25 17.175v5.957c0 .41.1.814.293 1.175l4.535 8.528a1.48 1.48 0 0 1-2.61 1.39l-5.01-9.425a2.5 2.5 0 0 0-4.415 0l-5.008 9.418a1.477 1.477 0 1 1-2.61-1.388l4.532-8.525A2.5 2.5 0 0 0 15 23.133v-5.96a2.5 2.5 0 0 0-1.563-2.318l-5.02-2.03a1.45 1.45 0 0 1-.8-1.902Z"/></svg></div>Accessibility</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 1 of 5</p>
+                    <h2>What does &#x27;WCAG&#x27; stand for?</h2>
+                    <div class="progress"><div style="width: 0%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="access1" class="correct"><div class="letter">A</div>Web Content Accessibility Guidelines</label>
+                    <label class="card"><input type="radio" name="access1"><div class="letter">B</div>Web Compliance Accessibility Guide</label>
+                    <label class="card"><input type="radio" name="access1"><div class="letter">C</div>Web Content Accessibility Goals</label>
+                    <label class="card"><input type="radio" name="access1"><div class="letter">D</div>Website Compliance and Accessibility Guidelines</label>
+                    <a class="button" href="#access-q2">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- Accessibility question 2 -->
+        <section id="access-q2" class="screen">
+            <h2 class="subject"><div class="icon access"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#A729F5" d="M16.875 8.125a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0ZM20 2.5a5.625 5.625 0 0 0-5.475 6.915l-4.03-1.625a4 4 0 0 0-5.19 2.18 3.95 3.95 0 0 0 2.175 5.175l5.02 2.027v5.96l-4.532 8.525a3.98 3.98 0 0 0 7.024 3.738L20 25.975l5.01 9.42a3.978 3.978 0 0 0 7.025-3.735L27.5 23.13v-5.957l5.02-2.028a3.95 3.95 0 0 0 2.175-5.175 4 4 0 0 0-5.19-2.183l-4.027 1.628A5.626 5.626 0 0 0 20 2.5ZM7.618 10.922a1.5 1.5 0 0 1 1.94-.817l8.57 3.463a5 5 0 0 0 3.744 0l8.57-3.463a1.5 1.5 0 0 1 1.94.817 1.45 1.45 0 0 1-.8 1.905l-5.02 2.025A2.5 2.5 0 0 0 25 17.175v5.957c0 .41.1.814.293 1.175l4.535 8.528a1.48 1.48 0 0 1-2.61 1.39l-5.01-9.425a2.5 2.5 0 0 0-4.415 0l-5.008 9.418a1.477 1.477 0 1 1-2.61-1.388l4.532-8.525A2.5 2.5 0 0 0 15 23.133v-5.96a2.5 2.5 0 0 0-1.563-2.318l-5.02-2.03a1.45 1.45 0 0 1-.8-1.902Z"/></svg></div>Accessibility</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 2 of 5</p>
+                    <h2>Which element is used to provide alternative text for images for screen reader users?</h2>
+                    <div class="progress"><div style="width: 20%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="access2"><div class="letter">A</div>&lt;alt&gt;</label>
+                    <label class="card"><input type="radio" name="access2"><div class="letter">B</div>&lt;figcaption&gt;</label>
+                    <label class="card"><input type="radio" name="access2"><div class="letter">C</div>&lt;description&gt;</label>
+                    <label class="card"><input type="radio" name="access2" class="correct"><div class="letter">D</div>&lt;img alt=&#x27;description&#x27;&gt;</label>
+                    <a class="button" href="#access-q3">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- Accessibility question 3 -->
+        <section id="access-q3" class="screen">
+            <h2 class="subject"><div class="icon access"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#A729F5" d="M16.875 8.125a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0ZM20 2.5a5.625 5.625 0 0 0-5.475 6.915l-4.03-1.625a4 4 0 0 0-5.19 2.18 3.95 3.95 0 0 0 2.175 5.175l5.02 2.027v5.96l-4.532 8.525a3.98 3.98 0 0 0 7.024 3.738L20 25.975l5.01 9.42a3.978 3.978 0 0 0 7.025-3.735L27.5 23.13v-5.957l5.02-2.028a3.95 3.95 0 0 0 2.175-5.175 4 4 0 0 0-5.19-2.183l-4.027 1.628A5.626 5.626 0 0 0 20 2.5ZM7.618 10.922a1.5 1.5 0 0 1 1.94-.817l8.57 3.463a5 5 0 0 0 3.744 0l8.57-3.463a1.5 1.5 0 0 1 1.94.817 1.45 1.45 0 0 1-.8 1.905l-5.02 2.025A2.5 2.5 0 0 0 25 17.175v5.957c0 .41.1.814.293 1.175l4.535 8.528a1.48 1.48 0 0 1-2.61 1.39l-5.01-9.425a2.5 2.5 0 0 0-4.415 0l-5.008 9.418a1.477 1.477 0 1 1-2.61-1.388l4.532-8.525A2.5 2.5 0 0 0 15 23.133v-5.96a2.5 2.5 0 0 0-1.563-2.318l-5.02-2.03a1.45 1.45 0 0 1-.8-1.902Z"/></svg></div>Accessibility</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 3 of 5</p>
+                    <h2>What does ARIA stand for in web development?</h2>
+                    <div class="progress"><div style="width: 40%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="access3" class="correct"><div class="letter">A</div>Accessible Rich Internet Applications</label>
+                    <label class="card"><input type="radio" name="access3"><div class="letter">B</div>Advanced Responsive Internet Assistance</label>
+                    <label class="card"><input type="radio" name="access3"><div class="letter">C</div>Accessible Responsive Internet Applications</label>
+                    <label class="card"><input type="radio" name="access3"><div class="letter">D</div>Automated Responsive Internet Actions</label>
+                    <a class="button" href="#access-q4">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- Accessibility question 4 -->
+        <section id="access-q4" class="screen">
+            <h2 class="subject"><div class="icon access"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#A729F5" d="M16.875 8.125a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0ZM20 2.5a5.625 5.625 0 0 0-5.475 6.915l-4.03-1.625a4 4 0 0 0-5.19 2.18 3.95 3.95 0 0 0 2.175 5.175l5.02 2.027v5.96l-4.532 8.525a3.98 3.98 0 0 0 7.024 3.738L20 25.975l5.01 9.42a3.978 3.978 0 0 0 7.025-3.735L27.5 23.13v-5.957l5.02-2.028a3.95 3.95 0 0 0 2.175-5.175 4 4 0 0 0-5.19-2.183l-4.027 1.628A5.626 5.626 0 0 0 20 2.5ZM7.618 10.922a1.5 1.5 0 0 1 1.94-.817l8.57 3.463a5 5 0 0 0 3.744 0l8.57-3.463a1.5 1.5 0 0 1 1.94.817 1.45 1.45 0 0 1-.8 1.905l-5.02 2.025A2.5 2.5 0 0 0 25 17.175v5.957c0 .41.1.814.293 1.175l4.535 8.528a1.48 1.48 0 0 1-2.61 1.39l-5.01-9.425a2.5 2.5 0 0 0-4.415 0l-5.008 9.418a1.477 1.477 0 1 1-2.61-1.388l4.532-8.525A2.5 2.5 0 0 0 15 23.133v-5.96a2.5 2.5 0 0 0-1.563-2.318l-5.02-2.03a1.45 1.45 0 0 1-.8-1.902Z"/></svg></div>Accessibility</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 4 of 5</p>
+                    <h2>Which of the following is not a principle of the WCAG?</h2>
+                    <div class="progress"><div style="width: 60%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="access4"><div class="letter">A</div>Perceivable</label>
+                    <label class="card"><input type="radio" name="access4" class="correct"><div class="letter">B</div>Dependable</label>
+                    <label class="card"><input type="radio" name="access4"><div class="letter">C</div>Operable</label>
+                    <label class="card"><input type="radio" name="access4"><div class="letter">D</div>Understandable</label>
+                    <a class="button" href="#access-q5">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- Accessibility question 5 -->
+        <section id="access-q5" class="screen">
+            <h2 class="subject"><div class="icon access"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#A729F5" d="M16.875 8.125a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0ZM20 2.5a5.625 5.625 0 0 0-5.475 6.915l-4.03-1.625a4 4 0 0 0-5.19 2.18 3.95 3.95 0 0 0 2.175 5.175l5.02 2.027v5.96l-4.532 8.525a3.98 3.98 0 0 0 7.024 3.738L20 25.975l5.01 9.42a3.978 3.978 0 0 0 7.025-3.735L27.5 23.13v-5.957l5.02-2.028a3.95 3.95 0 0 0 2.175-5.175 4 4 0 0 0-5.19-2.183l-4.027 1.628A5.626 5.626 0 0 0 20 2.5ZM7.618 10.922a1.5 1.5 0 0 1 1.94-.817l8.57 3.463a5 5 0 0 0 3.744 0l8.57-3.463a1.5 1.5 0 0 1 1.94.817 1.45 1.45 0 0 1-.8 1.905l-5.02 2.025A2.5 2.5 0 0 0 25 17.175v5.957c0 .41.1.814.293 1.175l4.535 8.528a1.48 1.48 0 0 1-2.61 1.39l-5.01-9.425a2.5 2.5 0 0 0-4.415 0l-5.008 9.418a1.477 1.477 0 1 1-2.61-1.388l4.532-8.525A2.5 2.5 0 0 0 15 23.133v-5.96a2.5 2.5 0 0 0-1.563-2.318l-5.02-2.03a1.45 1.45 0 0 1-.8-1.902Z"/></svg></div>Accessibility</h2>
+            <div class="layout">
+                <div class="question">
+                    <p>Question 5 of 5</p>
+                    <h2>Which of these color contrast ratios defines the minimum WCAG 2.1 Level AA requirement for normal text?</h2>
+                    <div class="progress"><div style="width: 80%"></div></div>
+                </div>
+                <div class="subjects">
+                    <label class="card"><input type="radio" name="access5"><div class="letter">A</div>3:1</label>
+                    <label class="card"><input type="radio" name="access5" class="correct"><div class="letter">B</div>4.5:1</label>
+                    <label class="card"><input type="radio" name="access5"><div class="letter">C</div>7:1</label>
+                    <label class="card"><input type="radio" name="access5"><div class="letter">D</div>2:1</label>
+                    <a class="button" href="#access-result">Submit answer</a>
+                </div>
+            </div>
+        </section>
+        <!-- Accessibility result -->
+        <section id="access-result" class="screen">
+            <div class="layout">
+                <h1>Quiz completed<br><strong>You scored...</strong></h1>
+                <div class="subjects">
+                    <div class="score">
+                        <div class="icon access"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40"><path fill="#A729F5" d="M16.875 8.125a3.125 3.125 0 1 1 6.25 0 3.125 3.125 0 0 1-6.25 0ZM20 2.5a5.625 5.625 0 0 0-5.475 6.915l-4.03-1.625a4 4 0 0 0-5.19 2.18 3.95 3.95 0 0 0 2.175 5.175l5.02 2.027v5.96l-4.532 8.525a3.98 3.98 0 0 0 7.024 3.738L20 25.975l5.01 9.42a3.978 3.978 0 0 0 7.025-3.735L27.5 23.13v-5.957l5.02-2.028a3.95 3.95 0 0 0 2.175-5.175 4 4 0 0 0-5.19-2.183l-4.027 1.628A5.626 5.626 0 0 0 20 2.5ZM7.618 10.922a1.5 1.5 0 0 1 1.94-.817l8.57 3.463a5 5 0 0 0 3.744 0l8.57-3.463a1.5 1.5 0 0 1 1.94.817 1.45 1.45 0 0 1-.8 1.905l-5.02 2.025A2.5 2.5 0 0 0 25 17.175v5.957c0 .41.1.814.293 1.175l4.535 8.528a1.48 1.48 0 0 1-2.61 1.39l-5.01-9.425a2.5 2.5 0 0 0-4.415 0l-5.008 9.418a1.477 1.477 0 1 1-2.61-1.388l4.532-8.525A2.5 2.5 0 0 0 15 23.133v-5.96a2.5 2.5 0 0 0-1.563-2.318l-5.02-2.03a1.45 1.45 0 0 1-.8-1.902Z"/></svg></div>
+                        <h2>Accessibility</h2>
+                        <strong></strong>
+                        <p>out of 5</p>
+                    </div>
+                    <a class="button" href="">Play Again</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>

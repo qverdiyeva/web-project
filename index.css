@@ -1,0 +1,388 @@
+/* 
+   1. RƏNGLƏR (dəyişənlər)
+   Tünd rejim (default) bu rənglərdir.
+                                        */
+:root {
+    --bg: #313e53;
+    --card: #3b4d66;
+    --text: #ffffff;
+    --muted: #abc1e1;
+    --purple: #a729f5;
+    --purple-light: #d19dff;
+}
+
+/* Light mode: Only the colors change. */
+#theme:checked + .app {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #313e53;
+    --muted: #626c7f;
+}
+
+/* 
+   2. ÜMUMİ
+                 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Rubik", Arial, sans-serif;
+}
+
+/* The mode checkbox should not be visible. */
+#theme {
+    position: absolute;
+    opacity: 0;
+}
+
+.app {
+    min-height: 100vh;
+    padding: 6% 10%;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+
+h1 {
+    font-size: 60px;
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+h1 strong {
+    font-weight: 600;
+}
+
+h2 {
+    font-weight: 500;
+}
+
+p {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+/* 
+   3. TOP BAR (mode button)
+                                      */
+header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    font-size: 25px;
+    margin-bottom: 75px;
+}
+
+.switch {
+    display: block;
+    width: 48px;
+    height: 28px;
+    border-radius: 20px;
+    background: var(--purple);
+    border: 4px solid var(--purple);
+    cursor: pointer;
+}
+
+.switch::after {
+    content: "";
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    margin-left: auto; /* In dark mode, the button is on the right. */
+}
+
+#theme:checked + .app .switch::after {
+    margin-left: 0;    /* In light mode, the button is on the left. */
+}
+
+/* 
+   4. LAYOUT
+                */
+main,
+.layout {
+    display: flex;
+    justify-content: space-between;
+    gap: 8%;
+}
+
+.intro,
+.question,
+.subjects,
+.layout > h1 {
+    width: 46%;
+}
+
+/* 
+   5. SHOWING THE SCREENS
+   When you click a link (#q1, #result...), that screen opens.
+                                                           */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden; /* If we use display: none, the counter will not count the answers. */
+}
+
+.screen:target {
+    position: static;
+    height: auto;
+    overflow: visible;
+    visibility: visible;
+}
+
+/* The menu is hidden when the screen opens. */
+.app:has(.screen:target) main {
+    display: none;
+}
+
+.intro p {
+    font-style: italic;
+}
+
+/* 
+   6. CARDS AND BUTTONS
+                             */
+.card,
+.button {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 16px;
+    margin-bottom: 22px;
+    border: 3px solid transparent;
+    border-radius: 22px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 27px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+.card:hover {
+    border-color: var(--purple);
+}
+
+/* The selected option gets a purple border. */
+.card:has(input:checked) {
+    border-color: var(--purple);
+}
+
+/* The radio button is hidden, but the card can be clicked. */
+.card {
+    position: relative;
+}
+
+.card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* Subjects that are not ready yet (HTML, CSS, JS). */
+.card.soon {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.card.soon:hover {
+    border-color: transparent;
+}
+
+.button {
+    justify-content: center;
+    background: var(--purple);
+    color: #ffffff;
+    padding: 24px;
+}
+
+.button:hover {
+    opacity: 0.9;
+}
+
+/* Icon boxes. */
+.icon {
+    width: 56px;
+    height: 56px;
+    padding: 10px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icon svg {
+    width: 36px;
+    height: 36px;
+}
+
+.html { background: #fff1e9; }
+.css { background: #e0fdef; }
+.js { background: #ebf0ff; }
+.access { background: #f6e7ff; }
+
+/* Option letters.(A, B, C, D) */
+.letter {
+    width: 56px;
+    height: 56px;
+    border-radius: 9px;
+    background: #f4f6fa;
+    color: #626c7f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* 
+   7. SUAL EKRANI
+                    */
+.subject {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 45px;
+    font-size: 28px;
+}
+
+.question h2 {
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.question p {
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.progress {
+    margin-top: 70px;
+    padding: 4px;
+    border-radius: 20px;
+    background: var(--card);
+}
+
+.progress div {
+    height: 8px;
+    border-radius: 20px;
+    background: var(--purple);
+}
+
+/* 
+   8. RESULT SCREEN
+                        */
+.score {
+    padding: 35px;
+    margin-bottom: 24px;
+    border-radius: 22px;
+    background: var(--card);
+    text-align: center;
+}
+
+.score .icon {
+    margin: 0 auto 16px;
+}
+
+.score strong {
+    display: block;
+    font-size: 125px;
+    line-height: 1.1;
+}
+
+/* 
+   9. PHONE AND TABLET
+                             */
+@media (max-width: 900px) {
+    .app {
+        padding: 40px 8%;
+    }
+
+    header {
+        margin-bottom: 45px;
+    }
+
+    main,
+    .layout {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .intro,
+    .question,
+    .subjects,
+    .layout > h1 {
+        width: 100%;
+    }
+
+    .progress {
+        margin-top: 35px;
+    }
+}
+
+@media (max-width: 500px) {
+    .app {
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    .card,
+    .button {
+        font-size: 18px;
+        gap: 14px;
+        padding: 12px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+    }
+
+    .icon,
+    .letter {
+        width: 40px;
+        height: 40px;
+        padding: 7px;
+    }
+
+    .icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .question h2 {
+        font-size: 22px;
+    }
+
+    .score strong {
+        font-size: 85px;
+    }
+}
+
+/* 
+   10. SCORE CALCULATION
+   Only selected correct answers are counted.
+                                                  */
+.app {
+    counter-reset: html-score css-score js-score access-score;
+}
+
+input[name^="html"].correct:checked   { counter-increment: html-score; }
+input[name^="css"].correct:checked    { counter-increment: css-score; }
+input[name^="js"].correct:checked     { counter-increment: js-score; }
+input[name^="access"].correct:checked { counter-increment: access-score; }
+
+#html-result .score strong::after   { content: counter(html-score); }
+#css-result .score strong::after    { content: counter(css-score); }
+#js-result .score strong::after     { content: counter(js-score); }
+#access-result .score strong::after { content: counter(access-score); }
